@@ -1,4 +1,4 @@
-- there is a problem when the the command fails i should rerun all the jobs even some of them are passed succeful
+  - there is a problem when the the command fails i should rerun all the jobs even some of them are passed succeful
 - Where is the `.duckdb` file located in the ingestion step 
 - Better change the name of the uploaded file 
 
@@ -11,3 +11,11 @@
 
 #### Questions in mind 
 - running `make ingest` multiple times with same config what happends ? 
+
+
+
+- Add documentation about pydantic , make ,fire 
+- Add DBT docs ,host the docs as well
+- Sort values in Monthly downloads by python 
+- (dashboards)duplicate titles in pages 
+- add search for country name 

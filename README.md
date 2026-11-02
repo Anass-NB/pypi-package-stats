@@ -6,6 +6,16 @@ An end-to-end data engineering project built with **Python**, **DuckDB**, **dbt*
 
 ## High-level architecture
 
+The current local-first pipeline:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-stack-dark.png">
+  <img alt="Current architecture: BigQuery → Python + DuckDB → dbt → Evidence → GitHub Pages" src="docs/architecture-stack.png">
+</picture>
+
+<details>
+<summary>Mermaid version</summary>
+
 ```mermaid
 flowchart LR
     subgraph SRC["SOURCE"]
@@ -37,6 +47,8 @@ flowchart LR
     DBT -.-> S3
     DUCK ==> EV
 ```
+
+</details>
 
 The project is a monorepo composed of three parts:
 
@@ -157,3 +169,10 @@ Typical loop after new data: `make pypi-transform` → `make evidence-dev` (or `
 
 **Anass Nabil** — Data Engineer
 [GitHub](https://github.com/Anass-NB) · [LinkedIn](https://linkedin.com/in/anassnabil) · [anaz.me](https://anaz.me)
+
+---
+
+## References
+
+- Architecture diagram generated with [stack-diagram](https://github.com/caru-ini/stack-diagram).
+- Brand icons are trademarks of their owners. Sources: svgl, devicon, gilbarbara, Lucide, AWS Architecture Icons, vectorlogo.zone, and Evidence.

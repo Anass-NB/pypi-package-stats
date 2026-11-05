@@ -1,0 +1,3 @@
+I built PyPI Package Stats to turn BigQuery’s public PyPI logs into a dashboard for ingestr, with DuckDB and dbt doing the work locally. Explore 1,086,749 downloads across 136 countries: https://anass-nb.github.io/pypi-package-stats/
+
+Music: “Happy Beats / Business Moves Vol. 12” by Sascha Ende (ende.app), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Trimmed and faded.

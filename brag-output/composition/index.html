@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PyPI Package Stats</title>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/downloads.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#09090b;color:#f4f7ff;font-family:"Segoe UI",sans-serif}
+#film{width:1920px;height:1080px;position:relative;overflow:hidden;background:#09090b}
+.scene{position:absolute;inset:0;background:#09090b;padding:88px 112px}
+#pipeline,#demo,#end{opacity:0;visibility:hidden}
+.rail,.mono,.eyebrow,.stage,.foot,.terminal,.tiny{font-family:Consolas,monospace}
+.rail{display:flex;justify-content:space-between;border-bottom:1px solid #35415b;padding-bottom:24px;color:#c1cce0;font-size:23px;letter-spacing:3px}
+.eyebrow{color:#9bc4ff;font-size:24px;letter-spacing:4px;margin-bottom:28px}
+h1,h2,p{margin:0}
+h1{font-size:110px;line-height:.99;letter-spacing:-6px;font-weight:720}
+h2{font-size:83px;line-height:1.05;letter-spacing:-4px}
+.blue{color:#8cb9ff}
+.foot{position:absolute;bottom:69px;left:112px;right:112px;display:flex;justify-content:space-between;border-top:1px solid #35415b;padding-top:24px;color:#becae0;font-size:21px;letter-spacing:1px}
+.hook-copy{position:absolute;top:283px;left:112px;width:965px}
+.terminal{position:absolute;left:1126px;top:308px;width:682px;background:#101723;border:1px solid #3e5271;border-radius:16px;box-shadow:0 25px 100px #040711;padding:35px;font-size:26px}
+.terminal .tiny{font-size:20px;letter-spacing:3px;color:#afc7e7;border-bottom:1px solid #3e5271;padding-bottom:22px;margin-bottom:15px}
+.row{display:flex;justify-content:space-between;border-bottom:1px solid #26364b;padding:19px 0;color:#f4f7ff}
+.row:last-child{border:0}
+.row span:first-child{color:#aebfda}
+.pipe-copy{margin-top:92px;max-width:1350px}
+.pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:absolute;left:112px;right:112px;top:553px}
+.stage{background:#121824;border:1px solid #3e5271;border-radius:16px;padding:32px;height:244px;position:relative}
+.stage .tiny{font-size:21px;color:#a0c7ff;letter-spacing:3px}
+.stage h3{font:700 49px "Segoe UI",sans-serif;margin:23px 0 12px;letter-spacing:-1px}
+.stage p{font:26px "Segoe UI",sans-serif;color:#c1cde0}
+.signal{height:4px;background:#79aaff;position:absolute;left:112px;right:112px;top:831px;transform-origin:left;box-shadow:0 0 26px #3b82f6}
+.rail-glow{position:absolute;left:112px;right:112px;top:808px;height:50px;background:radial-gradient(ellipse at center,#225cba 0%,transparent 70%);opacity:.18}
+#demo{padding:63px 106px;background:#10192b}
+#demo .rail{padding-bottom:17px}
+.window{margin-top:28px;background:#fff;color:#122039;border-radius:17px;overflow:hidden;height:858px;box-shadow:0 20px 90px #080f20}
+.chrome{display:flex;align-items:center;gap:19px;background:#eaf1fc;border-bottom:1px solid #ccd9ec;padding:15px 29px;font-size:21px;color:#31486d}
+.dot{width:12px;height:12px;border-radius:50%;background:#527bb4;box-shadow:18px 0 #819cc2,36px 0 #a0b5d3;margin-right:42px}
+.app{display:grid;grid-template-columns:246px 1fr;height:calc(100% - 56px)}
+.sidebar{padding:32px 21px;background:#f1f5fb;border-right:1px solid #d3dfef;font-size:23px;color:#405471}
+.brand{font-size:26px;font-weight:700;color:#172949;margin:0 0 37px 10px}
+.nav{padding:11px 10px;margin-bottom:8px}
+.nav.active{color:#16448e;background:#dce9fe;border-radius:7px;font-weight:700}
+.content{position:relative;padding:29px 40px}
+.content h2{font-size:55px;letter-spacing:-2px}
+.summary{font-size:23px;margin-top:8px;color:#405471}
+.filter{position:relative;width:386px;height:49px;margin:23px 0 22px;border:1px solid #9bb2cf;background:#f3f7fe;border-radius:8px;display:flex;align-items:center;padding:0 15px;font-size:22px;font-weight:650;color:#18478f}
+.filter svg{margin-left:auto}
+.sep{position:absolute;left:15px;visibility:hidden}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kpi{border:1px solid #d4dfed;border-radius:9px;padding:15px 19px;height:103px}
+.kpi strong{display:block;font-size:40px;line-height:1.1;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.kpi small{display:block;font-size:20px;color:#405471;margin-top:4px}
+.chart{margin-top:20px;border:1px solid #d4dfed;border-radius:9px;padding:16px 20px 12px}
+.chart h3{margin:0 0 11px;font-size:23px}
+.plot{display:grid;grid-template-columns:61px 1fr;align-items:stretch}
+.axis{display:flex;flex-direction:column;justify-content:space-between;padding-bottom:0;color:#405471;font-size:21px;font-variant-numeric:tabular-nums}
+.axis-sep{visibility:hidden;grid-area:1/1}
+.axis-all{grid-area:1/1}
+.chart svg{width:100%;height:218px;grid-area:1/2;display:block}
+.dates{display:flex;justify-content:space-between;color:#405471;font-size:21px;padding-left:61px;margin-top:5px;line-height:25px}
+.dates.sep-dates{visibility:hidden;margin-top:-25px}
+.cursor{position:absolute;top:166px;left:466px;z-index:4;filter:drop-shadow(0 3px 3px #0006);visibility:hidden}
+.menu{position:absolute;left:446px;top:150px;width:298px;border-radius:8px;background:#fff;border:1px solid #a5bad4;padding:6px;box-shadow:0 12px 35px #10285344;z-index:3;visibility:hidden;color:#183657;font-size:24px}
+.option{background:#e3eeff;padding:7px 12px;border-radius:5px;font-weight:700}
+.end-copy{position:absolute;top:245px;left:112px}
+.end-copy h2{font-size:128px;letter-spacing:-7px}
+.end-copy p{font-size:31px;color:#c8d3e8;margin-top:22px}
+.end-stats{position:absolute;left:112px;right:112px;top:560px;display:grid;grid-template-columns:1.35fr 1fr;gap:26px}
+.stat{padding:26px 34px;background:#121824;border:1px solid #3e5271;border-radius:16px}
+.stat strong{font-size:99px;letter-spacing:-5px;font-variant-numeric:tabular-nums;line-height:1.04}
+.stat p{font-size:25px;color:#c1cde0;margin:8px 0}
+.credit{font-size:18px}
+#wipe{position:absolute;inset:0;background:#174a98;clip-path:inset(0 100% 0 0);z-index:8}
+</style>
+</head>
+<body>
+<main id="film" data-composition-id="pypi-package-stats" data-width="1920" data-height="1080" data-start="0" data-duration="21">
+  <section class="scene" id="hook">
+    <div class="rail"><span>PYPI PACKAGE STATS</span><span>01 / THE QUESTION</span></div>
+    <div class="hook-copy">
+      <div class="eyebrow">THE INGESTR DOWNLOAD LOG</div>
+      <h1>What does a <span class="blue">million downloads</span> look like?</h1>
+    </div>
+    <div class="terminal">
+      <div class="tiny">PYPI / FILE_DOWNLOADS</div>
+      <div class="row"><span>project</span><span>ingestr</span></div>
+      <div class="row"><span>timestamp</span><span>2026-09-01</span></div>
+      <div class="row"><span>file.type</span><span>bdist_wheel</span></div>
+      <div class="row"><span>details.installer</span><span>pip</span></div>
+    </div>
+    <div class="foot"><span>01 / RAW EVENT</span><span>ILLUSTRATIVE RECORD</span></div>
+  </section>
+  <section class="scene" id="pipeline">
+    <div class="rail"><span>PYPI PACKAGE STATS</span><span>02 / THE PIPELINE</span></div>
+    <div class="pipe-copy">
+      <div class="eyebrow">EXTRACT / TRANSFORM / SERVE</div>
+      <h2>From raw events to a <span class="blue">local star schema.</span></h2>
+    </div>
+    <div class="pipe">
+      <div class="stage"><div class="tiny">01 / EXTRACT</div><h3>BigQuery</h3><p>Filter by package and date.</p></div>
+      <div class="stage"><div class="tiny">02 / TRANSFORM</div><h3>DuckDB + dbt</h3><p>Build facts and dimensions locally.</p></div>
+      <div class="stage"><div class="tiny">03 / SERVE</div><h3>Evidence</h3><p>Build the interactive dashboard.</p></div>
+    </div>
+    <div class="rail-glow" data-layout-ignore></div><div class="signal" data-layout-ignore></div>
+    <div class="foot"><span>SOURCE / PUBLIC PYPI DATASET</span><span>OUTPUT / STATIC SITE</span></div>
+  </section>
+  <section class="scene" id="demo">
+    <div class="rail"><span>PYPI PACKAGE STATS</span><span>03 / DASHBOARD DEMO</span></div>
+    <div class="window">
+      <div class="chrome"><i class="dot" aria-hidden="true"></i><span>Evidence / Overview</span></div>
+      <div class="app">
+        <aside class="sidebar">
+          <div class="brand">Package Stats</div>
+          <div class="nav active">Overview</div><div class="nav">Versions</div><div class="nav">Python</div><div class="nav">Platforms</div><div class="nav">Installers</div>
+        </aside>
+        <div class="content">
+          <h2>ingestr downloads on PyPI</h2>
+          <p class="summary">Explore the daily download history.</p>
+          <div class="filter"><span class="all">Feb 13, 2024 – Oct 1, 2026</span><span class="sep">Sep 1 – Sep 30, 2026</span><svg width="21" height="15" viewBox="0 0 21 15" aria-hidden="true"><path d="M3 4l7.5 7 7.5-7" fill="none" stroke="#18478f" stroke-width="3"/></svg></div>
+          <div class="menu"><div class="option">September 2026</div></div>
+          <svg class="cursor" width="44" height="51" viewBox="0 0 44 51" aria-hidden="true"><path d="M4 3L39 29L23 31L16 46Z" fill="#152d50" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>
+          <div class="kpis">
+            <div class="kpi"><strong id="count">1,086,749</strong><small>Downloads in range</small></div>
+            <div class="kpi"><strong id="average"></strong><small>Avg / day in range</small></div>
+            <div class="kpi"><strong>1,086,749</strong><small>All-time downloads</small></div>
+          </div>
+          <div class="chart" data-hold>
+            <h3>Daily downloads</h3>
+            <div class="plot">
+              <div class="axis axis-all"></div><div class="axis axis-sep"></div>
+              <svg viewBox="0 0 1000 218" preserveAspectRatio="none" aria-label="Daily downloads line chart">
+                <path d="M0 2H1000M0 73H1000M0 145H1000M0 216H1000" fill="none" stroke="#d7e3f3" stroke-width="1.4"/>
+                <g id="series-all"><path class="fill" fill="#e1edfc"/><path class="line" stroke="#236aa4" stroke-width="2.2" fill="none" stroke-linejoin="round"/></g>
+                <g id="series-sep" style="visibility:hidden"><path class="fill" fill="#e1edfc"/><path class="line" stroke="#236aa4" stroke-width="3" fill="none" stroke-linejoin="round"/></g>
+              </svg>
+            </div>
+            <div class="dates all-dates"><span>Feb 2024</span><span>Jan 2025</span><span>Jan 2026</span><span>Oct 2026</span></div>
+            <div class="dates sep-dates"><span>Sep 1</span><span>Sep 10</span><span>Sep 20</span><span>Sep 30</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="scene" id="end">
+    <div class="rail"><span>PYPI PACKAGE STATS</span><span>04 / THE SNAPSHOT</span></div>
+    <div class="end-copy"><div class="eyebrow">INGESTR ON PYPI</div><h2>PyPI Package Stats</h2><p>Explore downloads by version, Python runtime, platform, and installer.</p></div>
+    <div class="end-stats">
+      <div class="stat"><strong class="blue">1,086,749</strong><p>downloads in the dataset</p></div>
+      <div class="stat"><strong>136</strong><p>countries</p></div>
+    </div>
+    <div class="foot"><span>FEB 2024 – OCT 2026</span><span class="credit">Music by Sascha Ende · ende.app · CC BY 4.0</span></div>
+  </section>
+  <div id="wipe" data-layout-ignore></div>
+  <audio id="music" data-start="0" data-duration="21" data-track-index="10" data-volume="1" src="assets/music-ducked.wav"></audio>
+  <audio id="voiceover" data-start="0" data-duration="21" data-track-index="11" data-volume="1" src="assets/voiceover.wav"></audio>
+  <audio id="reveal" data-start="3.7" data-duration="0.18" data-track-index="12" data-volume="0.37" src="assets/impact.ogg"></audio>
+  <audio id="step-transform" data-start="4.91" data-duration="0.10" data-track-index="12" data-volume="0.30" src="assets/drop.ogg"></audio>
+  <audio id="step-serve" data-start="5.34" data-duration="0.10" data-track-index="12" data-volume="0.36" src="assets/drop.ogg"></audio>
+  <audio id="open-range" data-start="11.8" data-duration="0.05" data-track-index="12" data-volume="0.34" src="assets/mouseclick.ogg"></audio>
+  <audio id="select-range" data-start="13.10" data-duration="0.05" data-track-index="12" data-volume="0.57" src="assets/mouseclick.ogg"></audio>
+  <audio id="resolve" data-start="17.47" data-duration="0.18" data-track-index="12" data-volume="0.38" src="assets/impact.ogg"></audio>
+</main>
+<script src="assets/energy.js"></script>
+<script>
+const tl = gsap.timeline({paused:true});
+window.__timelines = {"pypi-package-stats":tl};
+const format = new Intl.NumberFormat("en-US");
+const average = document.querySelector("#average");
+const count = document.querySelector("#count");
+const fullAverage = Math.round(1086749 / downloads.all.length);
+average.textContent = format.format(fullAverage);
+
+for (const [key, values] of Object.entries(downloads)) {
+  const step = Math.ceil(Math.max(...values) / 3000) * 1000;
+  const points = values.map((value,index) => [
+    (1000 * index / (values.length - 1)).toFixed(1),
+    (216 - 214 * value / (step * 3)).toFixed(1)
+  ]);
+  const trace = "M" + points.map(point => point.join(",")).join("L");
+  document.querySelector("#series-" + key + " .line").setAttribute("d",trace);
+  document.querySelector("#series-" + key + " .fill").setAttribute("d",trace + "L1000,216H0Z");
+  document.querySelector(".axis-" + key).replaceChildren(...[3,2,1,0].map(tick => {
+    const label = document.createElement("span");
+    label.textContent = format.format(tick * step);
+    return label;
+  }));
+}
+
+function enter(selector, time, options = {}) {
+  tl.from(selector,{y:22,opacity:0,duration:.45,ease:"power3.out",...options},time);
+}
+
+function switchScene(previous, next, time) {
+  tl.set("#wipe",{clipPath:"inset(0% 100% 0% 0%)"},time-.19)
+    .to("#wipe",{clipPath:"inset(0% 0% 0% 0%)",duration:.19,ease:"power2.in"},time-.19)
+    .set(previous,{autoAlpha:0},time)
+    .set(next,{autoAlpha:1},time)
+    .to("#wipe",{clipPath:"inset(0% 0% 0% 100%)",duration:.28,ease:"power3.out"},time);
+}
+
+enter("#hook .rail",.12,{y:-12,ease:"sine.out"});
+enter("#hook .eyebrow",.22,{x:-20,y:0});
+enter("#hook h1",.12,{opacity:1,y:15,duration:.55,ease:"expo.out"});
+enter(".terminal",.55,{x:44,y:0});
+enter(".row",.78,{stagger:.16,y:9,duration:.29,ease:"sine.out"});
+enter("#hook .foot",.35);
+
+switchScene("#hook","#pipeline",3.7);
+enter("#pipeline .rail",3.82,{y:-12,ease:"sine.out"});
+enter("#pipeline .eyebrow",3.92,{x:-20,y:0});
+enter("#pipeline h2",4.03,{y:38,ease:"expo.out"});
+// Beat grid: 4.39s, 4.91s, 5.34s.
+document.querySelectorAll(".stage").forEach((card,i) => enter(card,[4.39,4.91,5.34][i]));
+tl.from(".signal",{scaleX:0,duration:1.32,ease:"power2.inOut"},4.39);
+enter("#pipeline .foot",4.16);
+const glow = document.querySelector(".rail-glow");
+const glowClock = {t:3.7};
+tl.to(glowClock,{t:8.74,duration:5.04,ease:"none",onUpdate(){
+  const sample = window.musicEnergy?.[Math.floor(glowClock.t * 10)] ?? 0;
+  glow.style.opacity = .12 + sample * .2;
+}},3.7);
+
+// Beat-locked: 8.74s.
+switchScene("#pipeline","#demo",8.74);
+enter("#demo .rail",8.85,{y:-11,ease:"sine.out"});
+enter(".window",8.89,{y:35,duration:.52,ease:"expo.out"});
+enter(".content h2, .summary, .filter, .kpis, .chart",9.05,{stagger:.07,duration:.34});
+tl.set(".cursor",{visibility:"visible"},11.15)
+  .fromTo(".cursor",{x:100,y:88,opacity:0},{x:-67,y:-3,opacity:1,duration:.65,ease:"power3.out"},11.15)
+  .set(".menu",{visibility:"visible"},11.8)
+  .from(".menu",{opacity:0,y:-8,duration:.19},11.8)
+  .to(".cursor",{x:124,y:4,duration:.52,ease:"power2.inOut"},12.35)
+  .to(".cursor",{scale:.87,duration:.07,yoyo:true,repeat:1},13.08)
+  .set(".menu, .filter .all, #series-all, .axis-all, .all-dates",{visibility:"hidden"},13.11)
+  .set(".filter .sep, #series-sep, .axis-sep, .sep-dates",{visibility:"visible"},13.11)
+  .from("#series-sep",{opacity:0,duration:.36,ease:"sine.out"},13.11)
+  .to(".cursor",{x:-15,y:38,opacity:0,duration:.32},13.26);
+const range = {position:0};
+tl.to(range,{position:1,duration:.001,ease:"none",onUpdate(){
+  count.textContent = range.position === 1 ? "31,037" : "1,086,749";
+  average.textContent = format.format(range.position === 1 ? 1035 : fullAverage);
+}},13.109);
+
+// Beat-locked: 17.47s.
+switchScene("#demo","#end",17.47);
+enter("#end .rail",17.58,{y:-12,ease:"sine.out"});
+enter(".end-copy .eyebrow",17.64,{x:-20,y:0});
+enter(".end-copy h2",17.72,{y:36,ease:"expo.out"});
+enter(".end-copy p",17.85);
+enter(".stat",18.02,{stagger:.14});
+enter("#end .foot",18.16);
+tl.set("#wipe",{clipPath:"inset(0% 0% 0% 100%)"},21);
+</script>
+</body>
+</html>

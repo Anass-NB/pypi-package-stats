@@ -1,0 +1,15 @@
+WEBVTT
+
+00:00:00.570 --> 00:00:02.380
+What can a million downloads tell you?
+
+00:00:03.860 --> 00:00:08.870
+BigQuery supplies the events.
+DuckDB and dbt model them locally.
+
+00:00:09.850 --> 00:00:14.140
+Pick a month in Evidence.
+The trend and the range totals update together.
+
+00:00:17.960 --> 00:00:19.820
+That's PyPI Package Stats.

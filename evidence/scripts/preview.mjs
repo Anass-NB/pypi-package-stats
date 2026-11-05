@@ -27,6 +27,9 @@ const MIME_TYPES = {
 	'.wasm': 'application/wasm',
 	'.svg': 'image/svg+xml',
 	'.png': 'image/png',
+	'.jpg': 'image/jpeg',
+	'.mp4': 'video/mp4',
+	'.vtt': 'text/vtt; charset=utf-8',
 	'.ico': 'image/x-icon',
 	'.map': 'application/json; charset=utf-8',
 	'.txt': 'text/plain; charset=utf-8'

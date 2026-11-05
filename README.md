@@ -2,7 +2,7 @@
 
 An end-to-end data engineering project built with **Python**, **DuckDB**, **dbt**, and **Evidence** — ingesting raw data, transforming it into an analytics-ready star schema, and serving it through an interactive dashboard. Everything runs **locally** on DuckDB (no cloud warehouse), and the dashboard is published as a static site on **GitHub Pages**.
 
-> Live dashboard: https://anass-nb.github.io/pypi-package-stats/
+> [Project landing page](https://anass-nb.github.io/pypi-package-stats/project/) · [Live dashboard](https://anass-nb.github.io/pypi-package-stats/)
 
 ## High-level architecture
 

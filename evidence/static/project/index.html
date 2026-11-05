@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PyPI Package Stats | Download analytics for ingestr</title>
+  <meta name="description" content="Explore ingestr download trends and follow PyPI events from BigQuery through DuckDB and dbt to an interactive Evidence dashboard.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PyPI Package Stats">
+  <meta property="og:description" content="Explore ingestr download trends and the data pipeline behind them.">
+  <meta property="og:url" content="https://anass-nb.github.io/pypi-package-stats/project/">
+  <meta name="theme-color" content="#f1f3fb">
+  <link rel="canonical" href="https://anass-nb.github.io/pypi-package-stats/project/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap header">
+    <a class="brand" href="./"><img src="mark.svg" width="36" height="36" alt=""> PyPI Package Stats</a>
+    <nav aria-label="Main navigation">
+      <a href="#pipeline">Pipeline</a>
+      <a href="https://github.com/Anass-NB/pypi-package-stats">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="kicker"><span></span> A PyPI download analytics project</p>
+        <h1 id="title">Follow the downloads.</h1>
+        <p class="intro">See how <strong>ingestr</strong> is downloaded from PyPI, from release adoption to the Python versions, platforms, and installers behind each download.</p>
+        <a class="button" href="../">Open dashboard <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="pipeline" id="pipeline">
+        <figcaption><strong>From event to insight</strong><span>Pipeline</span></figcaption>
+        <ol>
+          <li><span class="node" aria-hidden="true">01</span><div><strong>BigQuery</strong><p>Public PyPI download events</p></div><span class="stage">Source</span></li>
+          <li><span class="node" aria-hidden="true">02</span><div><strong>Python + DuckDB</strong><p>Filter and ingest into a local database</p></div><span class="stage">Ingest</span></li>
+          <li><span class="node" aria-hidden="true">03</span><div><strong>dbt</strong><p>Model download facts and dimensions</p></div><span class="stage">Model</span></li>
+          <li><span class="node" aria-hidden="true">04</span><div><strong>Evidence</strong><p>Publish interactive reports on GitHub Pages</p></div><span class="stage">Serve</span></li>
+        </ol>
+      </figure>
+    </section>
+    <section class="wrap launch" aria-labelledby="launch-title">
+      <div>
+        <h2 id="launch-title">Watch the project in action</h2>
+        <p>In 21 seconds, follow PyPI events from BigQuery to the ingestr dashboard.</p>
+      </div>
+      <video controls playsinline preload="none" width="1920" height="1080" poster="brag.jpg" aria-labelledby="launch-title">
+        <source src="brag.mp4" type="video/mp4">
+        <track kind="captions" src="brag.en.vtt" srclang="en" label="English">
+        <a href="brag.mp4">Download the launch video</a>
+      </video>
+    </section>
+    <section class="wrap reports" aria-labelledby="reports-title">
+      <div class="reports-intro">
+        <h2 id="reports-title">Explore the reports</h2>
+        <p>Pick a lens on ingestr downloads.</p>
+      </div>
+      <ul class="report-list">
+        <li><a href="../versions/"><strong>Release adoption</strong><span>Which releases gain traction over time?</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="../python/"><strong>Python versions</strong><span>Which Python runtimes appear in downloads?</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="../platforms/"><strong>Platforms &amp; geography</strong><span>Where do downloads come from?</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="../installers/"><strong>Installers &amp; traffic</strong><span>Which tools and automated systems download the package?</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        <li><a href="../build-runtime/"><strong>Build &amp; runtime</strong><span>How do wheels and source distributions compare?</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Built by <a href="https://github.com/Anass-NB">Anass Nabil</a></span>
+    <a href="https://github.com/Anass-NB/pypi-package-stats">View source <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

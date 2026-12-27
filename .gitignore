@@ -10,7 +10,6 @@ wheels/
 .venv
 .env
 gcp/
-*.csv
 *.duckdb
 *.parquet
 logs/ 

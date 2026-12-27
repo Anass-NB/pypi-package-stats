@@ -1,9 +1,10 @@
 /**
- * Deterministic GitHub Pages deploy for this Evidence project.
+ * Incremental GitHub Pages deploy for this Evidence project.
  *
- * Publishes the static build (`./build`) to the `gh-pages` branch as a single
- * fresh commit and force-pushes it, so the branch always mirrors the build
- * exactly (no stale files, no gh-pages-package cache surprises).
+ * Build Evidence locally (see package.json / Makefile), then run this script.
+ * It publishes the static build (`./build`) to the `gh-pages` branch by
+ * overlaying it on the current branch contents and committing only the files
+ * that actually changed. Explicit `npm run deploy` is no longer needed in CI.
  *
  * Usage: npm run deploy
  */
@@ -28,15 +29,22 @@ const run = (cmd) => execSync(cmd, { cwd: work, stdio: 'inherit' });
 
 try {
 	run('git init -q');
-	run(`git checkout -q -b ${BRANCH}`);
 	run(`git remote add origin "${remote}"`);
+	run(`git fetch -q --depth 1 origin ${BRANCH}`);
+	run(`git checkout -q -B ${BRANCH} FETCH_HEAD`);
 
 	cpSync(BUILD_DIR, work, { recursive: true });
 
 	run('git add -A');
-	run('git commit -q -m "Deploy Evidence dashboard"');
-	run(`git push -q -f origin ${BRANCH}`);
-	console.log(`Published to ${BRANCH}.`);
+	const changes = execSync('git status --porcelain', { cwd: work, encoding: 'utf8' }).trim();
+	if (!changes) {
+		console.log('No modified pages; nothing to deploy.');
+	} else {
+		const count = changes.split('\n').length;
+		run('git commit -q -m "Deploy Evidence dashboard: update pages"');
+		run(`git push -q origin ${BRANCH}`);
+		console.log(`Published ${count} changed path(s) to ${BRANCH}.`);
+	}
 } finally {
 	rmSync(work, { recursive: true, force: true });
 }

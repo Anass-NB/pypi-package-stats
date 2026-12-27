@@ -48,22 +48,15 @@ jobs:
       - name: Generate dbt docs
         run: dbt docs generate --project-dir transform/pypi_metrics --profiles-dir transform/pypi_metrics --target $DBT_TARGET
 
-      - name: Build Evidence site
-        run: |
-          cd evidence
-          npm install
-          npm run sources
-          npm run build:strict
-
-      - name: Copy dbt docs into Evidence build
-        run: |
-          mkdir -p evidence/dist/dbt-docs
-          cp -r transform/pypi_metrics/target/* evidence/dist/dbt-docs/
-
-      - name: Deploy dbt docs & Evidence site to GitHub Pages
+      # Evidence is built and deployed locally (`make evidence-deploy`) to avoid
+      # slow npm install / sources / build steps in CI. CI only publishes the
+      # generated dbt docs, merging them into gh-pages so existing Evidence
+      # pages are preserved. Only changed files are committed/pushed.
+      - name: Deploy dbt docs to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: evidence/dist
-          destination_dir: pypi-package-stats
+          publish_dir: transform/pypi_metrics/target
+          destination_dir: dbt-docs
           keep_files: true
+          commit_message: 'Deploy dbt docs: update pages'

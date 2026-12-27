@@ -13,6 +13,8 @@ on:
 jobs:
   deploy-dbt-docs:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
       DBT_TARGET: ${{ github.event.inputs.target || 'dev' }}
       # Local DuckDB file created in CI for docs generation

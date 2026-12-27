@@ -42,6 +42,7 @@ try {
 	} else {
 		const count = changes.split('\n').length;
 		run('git commit -q -m "Deploy Evidence dashboard: update pages"');
+		run(`git pull -q --rebase origin ${BRANCH}`);
 		run(`git push -q origin ${BRANCH}`);
 		console.log(`Published ${count} changed path(s) to ${BRANCH}.`);
 	}

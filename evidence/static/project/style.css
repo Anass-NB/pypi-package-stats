@@ -122,6 +122,14 @@ h2 { font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: 
   border-radius: 12px;
   background: #10192b;
 }
+.architecture { margin: 0 auto; padding-block: clamp(24px, 4vw, 48px) 0; }
+.architecture .architecture-stack {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
 .report-list { margin: 0; padding: 0; list-style: none; }
 .report-list a {
   display: grid;

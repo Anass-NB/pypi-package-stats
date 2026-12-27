@@ -104,20 +104,28 @@ h1 {
 .pipeline li p { margin-top: 3px; color: #dce2ff; font-size: .87rem; line-height: 1.4; }
 .stage { color: #e7ecff; border: 1px solid #ffffff5c; border-radius: 5px; padding: 3px 7px; font-size: .74rem; }
 
-.launch, .reports {
+.section, .reports {
   border-top: 1px solid var(--line);
   padding-block: clamp(36px, 6vw, 68px);
 }
-.launch { display: flex; flex-direction: column; align-items: center; gap: clamp(22px, 3vw, 34px); }
-.launch .section-intro { width: min(100%, 880px); }
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(24px, 3.4vw, 40px);
+}
+.section-intro { width: min(100%, 920px); }
+.eyebrow { color: var(--blue); font-size: .82rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow + h2 { margin-top: 10px; }
 .reports {
   display: grid;
   grid-template-columns: 1fr 1.8fr;
   gap: clamp(24px, 5vw, 72px);
 }
 h2 { font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: -.055em; }
-.launch p, .reports-intro p { margin-top: 12px; color: var(--muted); }
+.section-intro p:not(.eyebrow), .reports-intro p { margin-top: 14px; max-width: 68ch; color: var(--muted); line-height: 1.65; }
 .media-frame { width: min(100%, 880px); }
+.media-frame--wide { width: min(100%, 1000px); }
 .launch video {
   display: block;
   width: 100%;
@@ -129,7 +137,6 @@ h2 { font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: 
   background: #10192b;
   box-shadow: 0 18px 40px -24px rgb(21 29 58 / 45%);
 }
-.architecture { width: min(1000px, calc(100% - 80px)); margin: 0 auto; padding-block: 0 clamp(36px, 6vw, 68px); }
 .architecture .architecture-stack {
   display: block;
   width: 100%;
@@ -137,6 +144,7 @@ h2 { font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: 
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fff;
+  box-shadow: 0 18px 40px -24px rgb(21 29 58 / 35%);
 }
 .report-list { margin: 0; padding: 0; list-style: none; }
 .report-list a {
@@ -157,7 +165,7 @@ h2 { font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: 
 
 @media (max-width: 820px) {
   .hero, .reports { grid-template-columns: 1fr; }
-  .wrap, .architecture { width: min(620px, calc(100% - 40px)); }
+  .wrap { width: min(620px, calc(100% - 40px)); }
   h1 { font-size: clamp(3.1rem, 12vw, 6rem); }
 }
 @media (max-width: 480px) {

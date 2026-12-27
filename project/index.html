@@ -41,10 +41,11 @@
         </ol>
       </figure>
     </section>
-    <section class="wrap launch" aria-labelledby="launch-title">
+    <section class="wrap section launch" aria-labelledby="launch-title">
       <div class="section-intro">
+        <p class="eyebrow">Demo</p>
         <h2 id="launch-title">Watch the project in action</h2>
-        <p>In 21 seconds, follow PyPI events from BigQuery to the ingestr dashboard.</p>
+        <p>In 21 seconds, follow PyPI download events from BigQuery, through DuckDB and dbt, into the live ingestr dashboard on Evidence.</p>
       </div>
       <div class="media-frame">
         <video controls playsinline preload="none" width="1920" height="1080" poster="brag.jpg" aria-labelledby="launch-title">
@@ -54,12 +55,19 @@
         </video>
       </div>
     </section>
-    <figure class="wrap architecture">
-      <picture>
-        <source srcset="architecture-stack-dark.png" media="(prefers-color-scheme: dark)">
-        <img src="architecture-stack.png" alt="Architecture stack" class="architecture-stack">
-      </picture>
-    </figure>
+    <section class="wrap section architecture" aria-labelledby="architecture-title">
+      <div class="section-intro">
+        <p class="eyebrow">Architecture</p>
+        <h2 id="architecture-title">One pipeline, from events to reports</h2>
+        <p>PyPI download events are scanned from BigQuery into a local DuckDB file, modeled into staging and mart tables with dbt, and published as static Evidence reports on GitHub Pages. Raw extracts can also be archived to AWS S3.</p>
+      </div>
+      <div class="media-frame media-frame--wide">
+        <picture>
+          <source srcset="architecture-stack-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="architecture-stack.png" alt="Architecture stack: PyPI and BigQuery feed an ingestion step with Python and DuckDB, which feeds dbt models in a local DuckDB file, which powers Evidence dashboards deployed to GitHub Pages." class="architecture-stack">
+        </picture>
+      </div>
+    </section>
     <section class="wrap reports" aria-labelledby="reports-title">
       <div class="reports-intro">
         <h2 id="reports-title">Explore the reports</h2>

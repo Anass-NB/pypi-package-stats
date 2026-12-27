@@ -105,30 +105,38 @@ h1 {
 .stage { color: #e7ecff; border: 1px solid #ffffff5c; border-radius: 5px; padding: 3px 7px; font-size: .74rem; }
 
 .launch, .reports {
-  display: grid;
-  grid-template-columns: 1fr 1.8fr;
-  gap: clamp(24px, 5vw, 72px);
   border-top: 1px solid var(--line);
   padding-block: clamp(36px, 6vw, 68px);
 }
+.launch { display: flex; flex-direction: column; align-items: center; gap: clamp(22px, 3vw, 34px); }
+.launch .section-intro { width: min(100%, 880px); }
+.reports {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: clamp(24px, 5vw, 72px);
+}
 h2 { font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: -.055em; }
 .launch p, .reports-intro p { margin-top: 12px; color: var(--muted); }
+.media-frame { width: min(100%, 880px); }
 .launch video {
   display: block;
   width: 100%;
   min-width: 0;
   height: auto;
   aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
   border-radius: 12px;
   background: #10192b;
+  box-shadow: 0 18px 40px -24px rgb(21 29 58 / 45%);
 }
-.architecture { margin: 0 auto; padding-block: clamp(24px, 4vw, 48px) 0; }
+.architecture { width: min(1000px, calc(100% - 80px)); margin: 0 auto; padding-block: 0 clamp(36px, 6vw, 68px); }
 .architecture .architecture-stack {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--line);
   border-radius: 12px;
+  background: #fff;
 }
 .report-list { margin: 0; padding: 0; list-style: none; }
 .report-list a {
@@ -148,8 +156,8 @@ h2 { font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: 
 .footer a { color: var(--blue); font-weight: 650; }
 
 @media (max-width: 820px) {
-  .hero, .launch, .reports { grid-template-columns: 1fr; }
-  .wrap { width: min(620px, calc(100% - 40px)); }
+  .hero, .reports { grid-template-columns: 1fr; }
+  .wrap, .architecture { width: min(620px, calc(100% - 40px)); }
   h1 { font-size: clamp(3.1rem, 12vw, 6rem); }
 }
 @media (max-width: 480px) {

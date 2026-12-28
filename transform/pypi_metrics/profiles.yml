@@ -1,0 +1,12 @@
+pypi_metrics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: dbt_data.duckdb
+      threads: 4
+    prod:
+      type: duckdb
+      path: "md:pypi_metrics?attach_mode=single"
+      motherduck_token: "{{ env_var('MOTHERDUCK_TOKEN') }}"
+      threads: 4

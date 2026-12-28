@@ -14,3 +14,14 @@ gcp/
 *.parquet
 logs/ 
 TODO.md
+
+# Local data and secrets backups
+/*.csv
+.env.makefile
+
+# Astro local overrides
+.astro/*.local.yml
+.astro/*.local.yaml
+
+# dbt local user config
+.user.yml

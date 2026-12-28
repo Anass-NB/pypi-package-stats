@@ -4,15 +4,20 @@ from loguru import logger
 import pandas as pd
 from dotenv import load_dotenv
 from ingestion.models import PypiJobParameters
-
+import tempfile 
 PYPI_PUBLIC_TABLE = "bigquery-public-data.pypi.file_downloads"
 
 
 load_dotenv()
 
 def get_bq_client():
-    """Initializes the BigQuery client using the service account file."""
-    # Ensure GOOGLE_APPLICATION_CREDENTIALS is set in your environment
+    """BigQuery client from GOOGLE_APPLICATION_CREDENTIALS_JSON (Astro) or GOOGLE_APPLICATION_CREDENTIALS (local)."""
+    creds_json = os.getenv("GOOGLE_APPLICATION_CREDENTIALS_JSON")
+    if creds_json:
+        key_path = os.path.join(tempfile.gettempdir(), "gcp-credentials.json")
+        with open(key_path, "w", encoding="utf-8") as f:
+            f.write(creds_json)
+        os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = key_path
     return bigquery.Client()
 
 

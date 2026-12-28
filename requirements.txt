@@ -1,0 +1,11 @@
+google-cloud-bigquery
+google-cloud-bigquery-storage
+db-dtypes
+duckdb
+dbt-duckdb
+pandas
+pyarrow
+pydantic
+loguru
+fire
+python-dotenv

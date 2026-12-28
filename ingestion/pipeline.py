@@ -38,8 +38,8 @@ def main(params: PypiJobParameters):
         logger.success("DATA LOADED TO S3")
     if "md" in params.destination:
         logger.info("LOADING TO MOTHERDUCK...")
-        connect_to_md(conn)
-        write_to_md_from_duckdb(conn,params.table_name,"memory","pypi_remote",params.timestamp_column,params.start_date,params.end_date)
+        connect_to_md(conn,params.database_name)
+        write_to_md_from_duckdb(conn,params.table_name,"memory",params.database_name,params.timestamp_column,params.start_date,params.end_date)
         logger.success("DATA LOADED TO MOTHERDUCK")
     if "dbt" in params.destination:
         logger.info("LOADING TO DBT DUCKDB...")
